@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arquitectos en Medellín · Estudio BIM Escala 1:50</title>
+<link rel="canonical" href="https://escala150proyectos.com/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Escala 1:50 · Arquitectura y BIM en Medellín">
+<meta property="og:description" content="Estudio de arquitectura y BIM en Medellín: modelado, cuantificación de obra, coordinación de instalaciones y automatización para Revit.">
+<meta property="og:url" content="https://escala150proyectos.com/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Escala 1:50","description":"Estudio de arquitectura y BIM: modelado, cuantificación, coordinación de instalaciones y automatización para Revit.","url":"https://escala150proyectos.com/","email":"julian.barbosa@escala150proyectos.com","telephone":"+57 317 617 1476","areaServed":[{"@type":"City","name":"Medellín"},{"@type":"Country","name":"Colombia"}],"address":{"@type":"PostalAddress","addressLocality":"Medellín","addressCountry":"CO"},"founder":{"@type":"Person","name":"Julián Barbosa","jobTitle":"Arquitecto"},"sameAs":["https://www.instagram.com/escala1.50"]}</script>
+<meta name="claude:search" content="Sitio web animado del estudio BIM Escala 1:50, de Julián Barbosa. Una torre en 3D se modela, se mide y se construye al desplazarse, y después se recorren ocho proyectos de modelado BIM: instalaciones, estructuras, arquitectura y renders.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Plan: página única de una sola identidad (manual de marca Escala 1:50). Escena 3D fija a pantalla completa y textos que cambian con el scroll. */
+:root{
+  --ink:#231F20; --grey:#A7A5A6; --red:#ED1C24; --paper:#F3F3F2; --white:#FFFFFF;
+  --display:'Archivo',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);color-scheme:light;scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--display);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block}
+#scroller{height:720vh}
+.lab{font-family:var(--mono);font-weight:500;text-transform:uppercase;letter-spacing:.16em;font-size:11px}
+header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px 6vw;z-index:5;pointer-events:none}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:34px;height:34px;display:block}
+.wm{font-weight:800;letter-spacing:-.02em;text-transform:uppercase;font-size:17px}
+.wm i{font-style:normal;color:var(--red)}
+.panel{position:fixed;left:6vw;bottom:13vh;width:min(460px,88vw);z-index:4;opacity:0;transform:translateY(24px);pointer-events:none;will-change:opacity,transform}
+.panel .lab{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.panel .lab b{color:var(--red);font-weight:500}
+.panel h1{font-weight:800;letter-spacing:-.035em;line-height:.98;font-size:clamp(44px,7.2vw,104px);margin-bottom:20px;text-wrap:balance}
+.panel h2{font-weight:800;letter-spacing:-.03em;line-height:1;font-size:clamp(34px,4.6vw,64px);margin-bottom:16px;text-wrap:balance}
+.panel p{font-size:clamp(15px,1.25vw,18px);line-height:1.5;max-width:420px}
+.panel .data{margin-top:18px;display:grid;gap:7px;font-family:var(--mono);font-size:12px;letter-spacing:.04em}
+.panel .data span{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--grey);padding-bottom:6px}
+.panel .data em{font-style:normal;color:#6b6869;text-transform:uppercase;letter-spacing:.12em;font-size:10px}
+.panel a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--red)}
+.panel a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.contact{margin-top:20px;font-family:var(--mono);font-size:13px;line-height:1.8}
+#hero{width:min(720px,90vw)}
+.rail{position:fixed;right:6vw;top:50%;transform:translateY(-50%);height:34vh;width:1px;background:var(--grey);z-index:5}
+.rail i{position:absolute;left:-3px;width:7px;height:7px;background:var(--red);top:0}
+.rail span{position:absolute;right:16px;transform:translateY(-50%);white-space:nowrap;color:#6b6869}
+.rail span::after{content:"";position:absolute;right:-16px;top:50%;width:8px;height:1px;background:var(--grey)}
+.hint{position:fixed;left:6vw;bottom:4.5vh;z-index:5;display:flex;align-items:center;gap:12px;color:#4a4647;transition:opacity .4s}
+.hint::after{content:"";width:1px;height:30px;background:var(--ink);transform-origin:top;animation:drop 1.8s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.note{position:fixed;right:6vw;bottom:4.5vh;z-index:5;color:#6b6869;text-align:right}
+.tag{position:fixed;left:0;top:0;z-index:3;pointer-events:none;font-family:var(--mono);font-size:11px;letter-spacing:.06em;white-space:nowrap;transform:translate(-50%,-50%);opacity:0;background:var(--paper);padding:1px 5px;border:1px solid var(--ink)}
+.tag.red{border-color:var(--red);color:var(--red)}
+.tag.axis{border-radius:50%;width:24px;height:24px;padding:0;display:grid;place-items:center;border-color:var(--grey);background:var(--paper)}
+.tag.lvl{border:none;border-bottom:1px solid var(--ink);background:transparent;padding:0 2px}
+#nogl{display:none;position:fixed;inset:0;place-items:center;padding:8vw;z-index:10;background:var(--paper)}
+@media (max-width:760px){
+  header{padding:16px 20px}.panel{left:20px;right:20px;width:auto;bottom:9vh;background:rgba(243,243,242,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:16px 16px 18px;border-left:3px solid var(--ink)}
+  #hero{width:auto}.rail,.note{display:none}.hint{left:20px}.header-lab{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ===== Acto II: proyectos ===== */
+:root{--ink2:#1a1718;--line:rgba(243,243,242,.16)}
+header{transition:color .35s}
+header.dk{color:var(--paper)}
+header .nav{display:flex;gap:28px;pointer-events:auto}
+header .nav a{color:inherit;text-decoration:none;position:relative;padding:4px 0}
+header .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+header .nav a:hover::after,header .nav a:focus-visible::after{transform:scaleX(1)}
+header .brand{pointer-events:auto;text-decoration:none;color:inherit}
+main{position:relative;z-index:2}
+.tape{background:var(--ink);color:var(--paper);overflow:hidden;border-top:1px solid var(--red);padding:16px 0;white-space:nowrap}
+.tape div{display:inline-flex;gap:48px;animation:tape 38s linear infinite;padding-left:48px}
+.tape span{font-family:var(--mono);text-transform:uppercase;letter-spacing:.16em;font-size:12px}
+.tape span i{font-style:normal;color:var(--red);margin-left:48px}
+@keyframes tape{to{transform:translateX(-50%)}}
+.dark{background:var(--ink);color:var(--paper)}
+.wrap{max-width:1440px;margin:0 auto;padding:0 6vw}
+#proyectos{padding:14vh 0 8vh}
+#proyectos h2.big{font-weight:800;letter-spacing:-.04em;line-height:.95;font-size:clamp(46px,8.4vw,132px);margin:18px 0 6vh;max-width:12ch}
+#proyectos h2.big em{font-style:normal;color:var(--red)}
+.idx{border-top:1px solid var(--line)}
+.irow{display:grid;grid-template-columns:70px 1.2fr 1fr 40px;gap:16px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);color:var(--paper);text-decoration:none;transition:padding .35s,color .3s}
+.irow b{font-weight:800;letter-spacing:-.02em;font-size:clamp(22px,2.6vw,38px)}
+.irow em{font-style:normal;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+.irow i{font-style:normal;color:var(--red);transition:transform .3s;justify-self:end}
+.irow:hover,.irow:focus-visible{padding-left:18px;outline:none}
+.irow:hover i,.irow:focus-visible i{transform:translateX(8px)}
+.irow .lab{color:var(--grey)}
+#peek{position:fixed;left:0;top:0;width:min(340px,26vw);aspect-ratio:4/3;z-index:30;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.92);transition:opacity .25s,transform .25s;overflow:hidden;background:var(--ink)}
+#peek img{width:100%;height:100%;object-fit:cover;display:block}
+#peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.proj{position:relative;padding:14vh 0 12vh;background:var(--ink);color:var(--paper);overflow:clip}
+.proj:nth-of-type(even){background:var(--ink2)}
+.bignum{position:absolute;right:-2vw;top:3vh;font-weight:800;letter-spacing:-.06em;line-height:.8;font-size:clamp(200px,38vw,620px);color:transparent;-webkit-text-stroke:1px rgba(243,243,242,.14);pointer-events:none;user-select:none;will-change:transform}
+.phead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-auto-rows:min-content;align-content:start;gap:22px 6vw;margin-bottom:8vh;position:relative}
+.phead .ptag,.phead h2,.phead .lead,.phead .meta{grid-column:1}
+.phead h2{font-weight:800;letter-spacing:-.04em;line-height:.96;font-size:clamp(40px,6.4vw,96px);text-wrap:balance}
+.ptag{color:var(--grey);display:flex;gap:12px;margin-bottom:10px}.ptag b{color:var(--red);font-weight:500}
+.lead{font-size:clamp(17px,1.5vw,22px);line-height:1.45;max-width:560px;color:#e6e5e5}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 28px;margin-top:6px;max-width:640px}
+.meta div{border-top:1px solid var(--line);padding-top:10px}
+.meta dt{color:var(--grey);font-size:10px;margin-bottom:6px}
+.meta dd{font-family:var(--mono);font-size:13px;letter-spacing:.02em}
+.bim,.legend,.extra{grid-column:2;max-width:480px}
+.bim{grid-row:1 / span 3;align-self:center;border-left:2px solid var(--red);padding:2px 0 2px 22px}
+.bim .lab{color:var(--grey);display:block;margin-bottom:12px}.bim .lab b{color:var(--red);font-weight:500}
+.bim p{font-size:clamp(15px,1.2vw,18px);line-height:1.55;color:#e6e5e5}
+.extra{grid-row:4;list-style:none;display:grid;gap:10px;font-size:14px;color:#cfcdce}
+.extra li{padding-left:18px;position:relative}.extra li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--red)}
+.legend{grid-row:4;list-style:none;display:grid;gap:12px;font-size:14px;color:#cfcdce}
+.legend li{display:grid;grid-template-columns:34px 1fr;gap:8px}.legend .lab{color:var(--red)}
+.note2{max-width:760px;margin:10vh 0 0;font-size:clamp(18px,1.9vw,26px);line-height:1.35;letter-spacing:-.01em;color:#e6e5e5;border-top:1px solid var(--line);padding-top:28px}
+/* rejilla de figuras */
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(18px,3vw,44px) clamp(14px,2vw,28px);align-items:start}
+.cell{grid-column:span var(--span);margin-top:var(--off);position:relative}
+.cell figcaption{margin-top:10px;color:var(--grey);font-size:10px}
+.fig{display:block;width:100%;position:relative;overflow:hidden;border:0;background:#2b2728;padding:0;cursor:zoom-in;color:inherit}
+.fig img{width:100%;height:100%;object-fit:cover;display:block;transform:translate3d(0,var(--py,0px),0) scale(1.1);transition:transform .9s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.fig:hover img,.fig:focus-visible img{transform:translate3d(0,var(--py,0px),0) scale(1.16)}
+.fig:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.fig::after{content:"+";position:absolute;right:12px;bottom:10px;width:32px;height:32px;display:grid;place-items:center;font-family:var(--mono);background:var(--ink);color:var(--paper);opacity:0;transform:scale(.8);transition:.3s}
+.fig:hover::after,.fig:focus-visible::after{opacity:1;transform:none}
+.inv .fig{background:var(--ink)}
+.inv .fig img{filter:invert(1) hue-rotate(180deg) contrast(1.06);mix-blend-mode:screen}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.fig.rv{opacity:1;transform:none;clip-path:inset(0 0 100% 0);transition:clip-path 1.2s cubic-bezier(.7,0,.2,1)}
+.fig.rv.in{clip-path:inset(0)}
+/* pestañas */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:34px;border-bottom:1px solid var(--line)}
+.tab{background:none;border:0;color:var(--grey);font-family:var(--mono);text-transform:uppercase;letter-spacing:.14em;font-size:12px;padding:14px 18px 14px 0;margin-right:18px;cursor:pointer;position:relative}
+.tab::after{content:"";position:absolute;left:0;right:18px;bottom:-1px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.tab.on{color:var(--paper)}.tab.on::after{transform:scaleX(1)}
+.tab:hover{color:var(--paper)}.tab:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.tpanel{display:none}
+.tpanel.on{display:block;animation:tp .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes tp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.ttext{max-width:620px;font-size:clamp(15px,1.25vw,18px);line-height:1.5;margin-bottom:34px;color:#e6e5e5}
+/* comparador */
+.cmp{margin:0 auto 12vh;max-width:min(420px,100%)}
+.cmpbox{position:relative;aspect-ratio:var(--ar);overflow:hidden;background:#cfcfcf;user-select:none;touch-action:pan-y;--x:55%}
+.cmpbox img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cmptop{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmpbar{position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:var(--red);transform:translateX(-1px)}
+.cmpbar i{position:absolute;top:50%;left:50%;width:38px;height:38px;background:var(--red);transform:translate(-50%,-50%)}
+.cmpbar i::before,.cmpbar i::after{content:"";position:absolute;top:50%;width:7px;height:7px;border:solid #fff;border-width:2px 0 0 2px}
+.cmpbar i::before{left:9px;transform:translateY(-50%) rotate(-45deg)}.cmpbar i::after{right:9px;transform:translateY(-50%) rotate(135deg)}
+.cmpbox input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmpbox input:focus-visible+*{outline:2px solid var(--red)}
+.cmpbox .cl,.cmpbox .cr{position:absolute;bottom:12px;background:var(--ink);color:var(--paper);padding:3px 8px;font-size:10px}.cl{left:12px}.cr{right:12px}
+.cmpcap{margin-top:12px;color:var(--grey);font-size:10px;text-align:center}
+/* sobre mí */
+.light{background:var(--paper);color:var(--ink)}
+#sobre{padding:16vh 0 12vh}
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:7vw}
+.about .ph{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--ink)}
+.about .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.about .ph::after{content:"";position:absolute;left:0;bottom:0;width:34%;height:6px;background:var(--red)}
+.about h2{font-weight:800;letter-spacing:-.04em;line-height:.95;font-size:clamp(38px,5.4vw,80px);margin:14px 0 26px;text-wrap:balance}
+.about p.lead{color:var(--ink);max-width:640px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:30px 36px;margin-top:6vh}
+.facts section{border-top:1px solid var(--ink);padding-top:12px}
+.facts h3{font-family:var(--mono);font-weight:500;text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:#6b6869;margin-bottom:12px}
+.facts li{list-style:none;font-size:15px;line-height:1.4;margin-bottom:7px}
+.facts li small{display:block;color:#6b6869;font-size:12px;font-family:var(--mono);letter-spacing:.03em}
+/* contacto */
+#contacto{padding:18vh 0 10vh;position:relative;overflow:hidden}
+#contacto .dome{position:absolute;right:-8vw;top:50%;width:min(780px,70vw);transform:translateY(-50%);opacity:.5;pointer-events:none}
+#contacto .dome img{width:100%;display:block;filter:invert(1);mix-blend-mode:screen}
+#contacto .in{position:relative}
+#contacto h2{font-weight:800;letter-spacing:-.045em;line-height:.92;font-size:clamp(48px,9.4vw,150px);max-width:10ch;margin:14px 0 6vh}
+#contacto h2 em{font-style:normal;color:var(--red)}
+.clist{font-family:var(--mono);font-size:clamp(14px,1.3vw,18px);line-height:2;letter-spacing:.02em}
+.clist a{color:var(--paper);text-decoration:none;border-bottom:2px solid var(--red)}
+.clist a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+footer.f{border-top:1px solid var(--line);margin-top:14vh;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--grey);position:relative}
+/* puntos de proyecto */
+.dots{position:fixed;right:2.2vw;top:50%;transform:translateY(-50%);z-index:6;display:grid;gap:4px;opacity:0;pointer-events:none;transition:opacity .4s}
+.dots.on{opacity:1;pointer-events:auto}
+.dots a{display:flex;align-items:center;justify-content:flex-end;gap:10px;color:var(--grey);text-decoration:none;padding:3px 0}
+.dots a .lab{font-size:10px;transition:color .2s,transform .2s}
+.dots a::after{content:"";width:14px;height:1px;background:var(--grey);transition:width .3s,background .3s}
+.dots a.on .lab{color:var(--paper)}.dots a.on::after{width:30px;background:var(--red)}
+.dots a:hover .lab{color:var(--paper)}
+/* visor */
+#lb{position:fixed;inset:0;z-index:50;background:rgba(20,18,19,.96);display:none;grid-template-rows:1fr auto;padding:3vh 3vw;color:var(--paper)}
+#lb.on{display:grid;animation:tp .35s}
+#lb .stage2{display:grid;place-items:center;min-height:0;position:relative}
+#lb img{max-width:100%;max-height:78vh;object-fit:contain;display:block;background:var(--ink)}
+#lb.inv img{filter:invert(1) hue-rotate(180deg) contrast(1.06);mix-blend-mode:screen}
+#lb .bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:14px}
+#lb button{background:none;border:1px solid var(--line);color:var(--paper);font-family:var(--mono);text-transform:uppercase;letter-spacing:.14em;font-size:11px;padding:10px 14px;cursor:pointer}
+#lb button:hover,#lb button:focus-visible{border-color:var(--red);outline:none}
+#lb .x{position:absolute;right:0;top:0}
+@media (max-width:900px){
+  .phead{grid-template-columns:1fr}.phead .ptag,.phead h2,.phead .lead,.phead .meta,.bim,.legend,.extra{grid-column:1;grid-row:auto;max-width:none}
+  .about{grid-template-columns:1fr}.about .ph{max-width:340px}
+  .cell{grid-column:span 12!important;margin-top:0!important}
+  .cell.s4,.cell.s5{grid-column:span 12!important}
+  .irow{grid-template-columns:44px 1fr 28px}.irow em{display:none}
+  .dots{display:none}#peek{display:none}
+  header .nav{display:none}
+}
+@media (prefers-reduced-motion:reduce){.rv,.fig.rv{opacity:1!important;transform:none!important;clip-path:none!important}.tape div{animation:none}}
+
+header::before{content:"";position:fixed;left:0;right:0;top:0;height:92px;background:linear-gradient(rgba(243,243,242,.92),rgba(243,243,242,0));z-index:-1;pointer-events:none;transition:opacity .35s}
+header.dk::before{background:linear-gradient(rgba(26,23,24,.95),rgba(26,23,24,0))}
+.cmpbox{background:var(--ink)}
+.cmpbox img{filter:invert(1) hue-rotate(180deg) contrast(1.05)}
+#contacto .dome img{filter:invert(1) contrast(1.9) brightness(.9);mix-blend-mode:screen}
+#contacto .dome{-webkit-mask-image:radial-gradient(closest-side,#000 40%,transparent 98%);mask-image:radial-gradient(closest-side,#000 40%,transparent 98%)}
+
+.band{position:relative;height:78vh;min-height:420px;overflow:hidden;background:var(--ink);z-index:1}
+.band img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;object-position:var(--pos);transform:translate3d(0,var(--bp,0px),0);will-change:transform}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(35,31,32,.55),rgba(35,31,32,0) 28%,rgba(35,31,32,0) 62%,rgba(35,31,32,.75))}
+.band .bl{position:absolute;left:6vw;bottom:22px;z-index:2;color:#f3f3f2;font-size:10px;background:rgba(35,31,32,.6);padding:5px 9px}
+
+/* hero con video */
+#scene{background:#1a1718}
+#shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(20,18,19,.78) 0%,rgba(20,18,19,.35) 48%,rgba(20,18,19,0) 78%),linear-gradient(0deg,rgba(20,18,19,.6),rgba(20,18,19,0) 34%)}
+#stage{color:var(--paper)}
+#stage .panel{color:var(--paper)}
+#stage .panel .data em{color:var(--grey)}
+#stage .panel .data span{border-bottom-color:rgba(243,243,242,.35)}
+#stage .panel a{color:var(--paper)}
+#stage .rail{background:rgba(243,243,242,.4)}
+#stage .rail span{color:var(--paper)}
+#stage .rail span::after{background:rgba(243,243,242,.5)}
+#stage .hint{color:var(--paper)}#stage .hint::after{background:var(--paper)}
+#stage .note{color:rgba(243,243,242,.8)}
+body{background:#1a1718}
+.cta{padding:16vh 0}
+.cta h2{font-weight:800;letter-spacing:-.04em;line-height:.95;font-size:clamp(40px,6.4vw,96px);margin:14px 0 24px;max-width:14ch}
+.cta .lead{color:var(--ink);margin-bottom:5vh}
+.btn{display:inline-flex;gap:14px;align-items:center;background:var(--ink);color:var(--paper);font-family:var(--mono);text-transform:uppercase;letter-spacing:.14em;font-size:12px;padding:20px 26px;text-decoration:none;border-bottom:3px solid var(--red);transition:transform .3s,padding .3s}
+.btn i{font-style:normal;color:var(--red)}
+.btn:hover,.btn:focus-visible{transform:translateX(6px);outline:none}
+@media (max-width:760px){#shade{background:linear-gradient(0deg,rgba(20,18,19,.85),rgba(20,18,19,.15) 60%,rgba(20,18,19,.25))}}
+#scroller{height:560vh}#shade{background:linear-gradient(90deg,rgba(20,18,19,.7) 0%,rgba(20,18,19,.28) 48%,rgba(20,18,19,0) 78%),linear-gradient(0deg,rgba(20,18,19,.55),rgba(20,18,19,0) 34%)}
+@media (max-width:760px){#stage .panel{background:rgba(20,18,19,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--paper)}}
+
+.scrub{position:relative;height:340vh;background:#1a1718;z-index:1}
+.scrub .pin{position:sticky;top:0;height:100vh;overflow:hidden}
+.scrub canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scrub .sshade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,18,19,.8),rgba(20,18,19,0) 45%),linear-gradient(90deg,rgba(20,18,19,.55),rgba(20,18,19,0) 55%);pointer-events:none}
+.scrub .stext{position:absolute;left:6vw;bottom:12vh;max-width:min(520px,88vw);color:var(--paper);will-change:opacity,transform}
+.scrub .stext .lab{display:flex;gap:10px;margin-bottom:14px}.scrub .stext .lab b{color:var(--red);font-weight:500}
+.scrub .stext h2{font-weight:800;letter-spacing:-.04em;line-height:.96;font-size:clamp(40px,6.4vw,96px);margin-bottom:16px}
+.scrub .stext p{font-size:clamp(15px,1.3vw,19px);line-height:1.5;max-width:440px}
+.scrub .bl2{position:absolute;right:6vw;bottom:22px;color:rgba(243,243,242,.8);font-size:10px}
+@media (max-width:760px){.scrub .stext{left:20px;right:20px;bottom:9vh}.scrub .bl2{left:20px;right:auto}}
+
+.wafab{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);font-family:var(--mono);text-transform:uppercase;letter-spacing:.12em;font-size:11px;padding:14px 18px;text-decoration:none;border-bottom:3px solid var(--red);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .4s,transform .4s}
+.wafab.on{opacity:1;transform:none;pointer-events:auto}
+.wafab .dot{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:wap 2.4s infinite}
+@keyframes wap{70%{box-shadow:0 0 0 9px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+.wafab:hover,.wafab:focus-visible{transform:translateY(-3px);outline:none}
+@media(max-width:760px){.wafab{right:14px;bottom:14px;padding:13px 15px}.wafab .t{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.wafab .dot{animation:none}}
+.btn.wa{background:var(--paper);color:var(--ink)}
+.wafab{box-shadow:0 0 0 1px rgba(243,243,242,.22),0 10px 30px rgba(0,0,0,.35)}
+
+@media(max-width:760px){#p01 .grid .cell:nth-child(2){grid-row:auto}}
+
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="Recorrido animado que sube por una torre residencial al atardecer, con balcones curvos y muro verde, al desplazarte por la página" role="img"></canvas><div id="shade" aria-hidden="true"></div>
+
+<header id="hd">
+  <a class="brand" href="#top" aria-label="Escala 1:50, inicio"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="82.2 97.7 394.9 394.9"><rect x="82.2" y="97.7" width="394.9" height="394.9" fill="#A7A5A6"/><path fill="#ED1C24" d="M335.789 351.660 L223.656 351.660 L223.656 238.891 L335.789 238.891 Z"/><path fill-rule="evenodd" fill="#231F20" stroke="#231F20" stroke-width="4" stroke-linejoin="miter" d="M 84.199219 457.738281 L 270.054688 457.738281 L 270.054688 351.660156 L 335.789062 351.660156 L 335.789062 370.539062 L 289.3125 370.539062 L 289.3125 457.425781 L 441.925781 457.425781 L 441.925781 304.847656 L 336.152344 304.847656 L 336.152344 239.121094 L 355.105469 239.121094 L 355.105469 285.558594 L 441.96875 285.558594 L 441.96875 132.878906 L 289.402344 132.878906 L 289.402344 238.890625 L 223.65625 238.890625 L 223.65625 219.917969 L 270.136719 219.917969 L 270.136719 132.898438 L 117.355469 132.898438 L 117.355469 285.574219 L 223.269531 285.574219 L 223.269531 351.371094 L 204.382812 351.371094 L 204.382812 304.824219 L 117.238281 304.824219 L 117.238281 411.097656 L 84.238281 411.097656 L 84.238281 99.730469 L 475.105469 99.730469 L 475.105469 490.582031 L 84.199219 490.582031 Z"/><path fill-rule="evenodd" fill="#231F20" stroke="#231F20" stroke-width="3" d="M 299.871094 295.1875 C 299.902344 284.070312 290.882812 274.984375 279.757812 274.929688 C 268.65625 274.878906 259.511719 283.910156 259.429688 295 C 259.347656 306.078125 268.429688 315.285156 279.488281 315.34375 C 290.722656 315.398438 299.839844 306.386719 299.871094 295.1875 M 279.601562 265.921875 C 295.75 265.878906 308.882812 278.917969 308.910156 295.027344 C 308.945312 311.253906 295.84375 324.390625 279.648438 324.371094 C 263.488281 324.355469 250.457031 311.320312 250.453125 295.164062 C 250.453125 278.972656 263.417969 265.960938 279.601562 265.921875 Z"/><path fill="#231F20" stroke="#231F20" stroke-width="3" d="M 271.746094 295.09375 C 271.753906 290.679688 275.277344 287.199219 279.710938 287.222656 C 284.125 287.242188 287.652344 290.796875 287.613281 295.179688 C 287.574219 299.570312 284 303.105469 279.625 303.082031 C 275.234375 303.058594 271.734375 299.511719 271.746094 295.09375 Z"/></svg><span class="wm">Escala 1<i>:</i>50</span></a>
+  <nav class="nav lab" aria-label="Principal"><a href="#proyectos">Proyectos</a><a href="#sobre">Sobre mí</a><a href="#contacto">Contacto</a></nav>
+</header>
+
+<div id="stage">
+<section class="panel" id="p0">
+  <div class="lab"><b>—</b> Estudio BIM · Arquitectura</div>
+  <h1>Modelar, medir, construir<span style="color:var(--red)">.</span></h1>
+  <p>Arquitectura y BIM para que cada decisión de obra se tome con la información del modelo.</p>
+</section>
+
+<section class="panel" id="p1">
+  <div class="lab"><b>01</b> Modelar</div>
+  <h2>Un solo modelo para todo el edificio.</h2>
+  <p>Arquitectura, estructura e instalaciones se dibujan en un mismo modelo. Cada elemento lleva su información desde el primer día.</p>
+  <div class="data"><span><em>Disciplinas</em>Arq · Est · MEP</span><span><em>Nivel de desarrollo</em>LOD 300–400</span></div>
+</section>
+
+<section class="panel" id="p2">
+  <div class="lab"><b>02</b> Medir</div>
+  <h2>Las cantidades salen del modelo.</h2>
+  <p>Separamos lo estimado, lo extraído del modelo, lo verificado en campo y lo ejecutado. Así el presupuesto se puede comparar con la obra.</p>
+  <div class="data"><span><em>1</em>Estimado</span><span><em>2</em>Extraído del modelo</span><span><em>3</em>Verificado en campo</span><span><em>4</em>Ejecutado</span></div>
+</section>
+
+<section class="panel" id="p3">
+  <div class="lab"><b>03</b> Construir</div>
+  <h2>Los cruces se resuelven antes de la obra.</h2>
+  <p>Coordinamos las disciplinas en el modelo y detectamos interferencias entre estructura y redes cuando todavía corregirlas no cuesta obra.</p>
+</section>
+
+<section class="panel" id="p4">
+  <div class="lab"><b>—</b> Selección</div>
+  <h2>Proyectos que vale la pena ver<span style="color:var(--red)">.</span></h2>
+  <p>Arquitectura, instalaciones y estructuras modeladas en Revit. Sigue bajando.</p>
+</section>
+
+<div class="rail lab" id="rail" aria-hidden="true">
+  <i id="railDot"></i>
+  <span style="top:0">01 Modelar</span><span style="top:33%">02 Medir</span><span style="top:66%">03 Construir</span><span style="top:100%">Proyectos</span>
+</div>
+<div class="hint lab" id="hint">Desliza</div>
+</div>
+
+<div id="scroller" aria-hidden="true"></div>
+
+<main id="top">
+<div class="tape" aria-hidden="true"><div><span>Colombia<i>/</i></span><span>España<i>/</i></span><span>México<i>/</i></span><span>Estados Unidos<i>/</i></span><span>Revit · BIM<i>/</i></span><span>Modelar · Medir · Construir<i>/</i></span><span>Colombia<i>/</i></span><span>España<i>/</i></span><span>México<i>/</i></span><span>Estados Unidos<i>/</i></span><span>Revit · BIM<i>/</i></span><span>Modelar · Medir · Construir<i>/</i></span></div></div>
+
+<section id="proyectos" class="dark">
+  <div class="wrap">
+    <div class="lab" style="color:var(--grey)"><b style="color:var(--red);font-weight:500">—</b> Portafolio BIM</div>
+    <h2 class="big rv">Lo mejor de lo que modelamos<em>.</em></h2>
+    <nav class="idx" aria-label="Índice de proyectos"><a class="irow" href="#p01" data-p="p01"><span class="lab">01</span><b>Torre Sky Business</b><em>Modelo y renders</em><i aria-hidden="true">→</i></a><a class="irow" href="#p02" data-p="p02"><span class="lab">02</span><b>Casa campestre</b><em>Texturas PBR</em><i aria-hidden="true">→</i></a><a class="irow" href="#p03" data-p="p03"><span class="lab">03</span><b>Casa colonial</b><em>Jalisco · México</em><i aria-hidden="true">→</i></a><a class="irow" href="#p04" data-p="p04"><span class="lab">04</span><b>MEP · Edificios en España</b><em>Instalaciones residenciales</em><i aria-hidden="true">→</i></a><a class="irow" href="#p05" data-p="p05"><span class="lab">05</span><b>Colegio</b><em>Neiva, Huila · Colombia</em><i aria-hidden="true">→</i></a></nav>
+  </div>
+</section>
+
+<div class="band" aria-hidden="false" style="--pos:50% 38%"><img src="9868490db1.webp" width="1425" height="1900" alt="Maqueta de una torre en un taller de arquitectura" decoding="async" class=""><span class="lab bl">Referencia visual</span></div><section class="proj" id="p01" data-n="01" data-title="Torre Sky Business">
+<div class="bignum" aria-hidden="true">01</div>
+<div class="wrap"><div class="phead">
+<div class="lab rv ptag"><b>01</b> Modelo y renders</div><h2 class="rv">Torre Sky Business</h2>
+<p class="lead rv">Torre modelada en Revit, con fachadas de vidrio, balcones curvos, muro verde y terraza con zona social y helipuerto.</p><dl class="meta"><div><dt class="lab">Software</dt><dd>Revit</dd></div><div><dt class="lab">Entrega</dt><dd>Modelo y renders</dd></div><div><dt class="lab">Disciplinas</dt><dd>Arquitectura, estructura y fachada</dd></div></dl>
+<div class="bim rv"><span class="lab"><b>—</b> Qué aporta el BIM</span><p>Un solo modelo reúne arquitectura, estructura y fachada, y de él salen cortes, vistas y cantidades coherentes entre sí.</p></div>
+</div>
+<div class="cmp rv" style="--ar:479/800"><div class="cmpbox" id="cmpbox"><img src="f1d22a632a.webp" width="479" height="800" alt="Estructura de la torre" decoding="async" class=""><div class="cmptop"><img src="c11ee19033.webp" width="479" height="800" alt="Modelo de la torre" decoding="async" class=""></div><div class="cmpbar"><i></i></div><span class="lab cl">Volumen</span><span class="lab cr">Estructura</span><input type="range" min="0" max="100" value="55" aria-label="Comparar volumen y estructura" id="cmprange"></div><p class="lab cmpcap">Arrastra para pasar del volumen a la estructura</p></div>
+<div class="grid"><figure class="cell s12" style="--span:12;--off:0px"><button class="fig rv" type="button" aria-label="Ampliar: Fachadas de vidrio y balcones" data-cap="Fachadas de vidrio y balcones" style="aspect-ratio:800/391"><img src="1a97b85f12.webp" width="800" height="391" alt="Torre Sky Business · Fachadas de vidrio y balcones" decoding="async" class=""></button><figcaption class="lab">Fachadas de vidrio y balcones</figcaption></figure><figure class="cell s6" style="--span:6;--off:0px"><button class="fig rv" type="button" aria-label="Ampliar: Torre Sky Business · exterior" data-cap="Torre Sky Business · exterior" style="aspect-ratio:1400/1866"><img src="090e3c9ba4.webp" width="1400" height="1866" alt="Torre Sky Business · Torre Sky Business · exterior" decoding="async" class=""></button><figcaption class="lab">Torre Sky Business · exterior</figcaption></figure><figure class="cell s6" style="--span:6;--off:0px"><button class="fig rv" type="button" aria-label="Ampliar: Coordinación MEP · modelo federado de la torre" data-cap="Coordinación MEP · modelo federado de la torre" style="aspect-ratio:1400/1814"><img src="17f041b1bc.webp" width="1400" height="1814" alt="Torre Sky Business · Coordinación MEP · modelo federado de la torre" decoding="async" class=""></button><figcaption class="lab">Coordinación MEP · modelo federado de la torre</figcaption></figure><figure class="cell s6" style="--span:6;--off:0px"><button class="fig rv" type="button" aria-label="Ampliar: Muro verde y terraza" data-cap="Muro verde y terraza" style="aspect-ratio:720/352"><img src="921d8bb0ca.webp" width="720" height="352" alt="Torre Sky Business · Muro verde y terraza" decoding="async" class=""></button><figcaption class="lab">Muro verde y terraza</figcaption></figure><figure class="cell s6" style="--span:6;--off:60px"><button class="fig rv" type="button" aria-label="Ampliar: Terraza y zona social" data-cap="Terraza y zona social" style="aspect-ratio:720/352"><img src="468bd7542b.webp" width="720" height="352" alt="Torre Sky Business · Terraza y zona social" decoding="async" class=""></button><figcaption class="lab">Terraza y zona social</figcaption></figure></div>
+</div></section>
+<section class="proj" id="p02" data-n="02" data-title="Casa campestre">
+<div class="bignum" aria-hidden="true">02</div>
+<div class="wrap"><div class="phead">
+<div class="lab rv ptag"><b>02</b> Texturas PBR</div><h2 class="rv">Casa campestre</h2>
+<p class="lead rv">Vivienda campestre de dos niveles con zona social, piscina y garajes, diseñada y modelada en Revit con texturas PBR.</p><dl class="meta"><div><dt class="lab">Software</dt><dd>Revit</dd></div><div><dt class="lab">Entrega</dt><dd>Planos, fachadas y renders</dd></div><div><dt class="lab">Enfoque</dt><dd>Texturas PBR</dd></div></dl>
+<div class="bim rv"><span class="lab"><b>—</b> Qué aporta el BIM</span><p>Del mismo modelo salen las plantas, las elevaciones y las vistas realistas para decidir acabados antes de construir. Cada mueble y acabado está modelado con materiales PBR: se revisa el resultado y se sacan cantidades desde el modelo.</p></div>
+</div>
+<div class="grid"><figure class="cell s12" style="--span:12;--off:0px"><button class="fig rv" type="button" aria-label="Ampliar: Vivienda" data-cap="Vivienda" style="aspect-ratio:2000/1125"><img src="bcbbc3076f.webp" width="2000" height="1125" alt="Casa campestre · Vivienda" decoding="async" class=""></button><figcaption class="lab">Vivienda</figcaption></figure><figure class="cell s7" style="--span:7;--off:0px"><button class="fig rv" type="button" aria-label="Ampliar: Planta del primer nivel · zona social, piscina y garajes" data-cap="Planta del primer nivel · zona social, piscina y garajes" style="aspect-ratio:1600/1104"><img src="10fe401212.webp" width="1600" height="1104" alt="Casa campestre · Planta del primer nivel · zona social, piscina y garajes" decoding="async" class=""></button><figcaption class="lab">Planta del primer nivel · zona social, piscina y garajes</figcaption></figure><figure class="cell s5" style="--span:5;--off:60px"><button class="fig rv" type="button" aria-label="Ampliar: Fachadas y vistas" data-cap="Fachadas y vistas" style="aspect-ratio:2008/1662"><img src="12d0f4b4da.webp" width="2008" height="1662" alt="Casa campestre · Fachadas y vistas" decoding="async" class=""></button><figcaption class="lab">Fachadas y vistas</figcaption></figure><figure class="cell s6" style="--span:6;--off:0px"><button class="fig rv" type="button" aria-label="Ampliar: Isométricos del conjunto" data-cap="Isométricos del conjunto" style="aspect-ratio:2008/1662"><img src="0fb0e13fef.webp" width="2008" height="1662" alt="Casa campestre · Isométricos del conjunto" decoding="async" class=""></button><figcaption class="lab">Isométricos del conjunto</figcaption></figure><figure class="cell s6" style="--span:6;--off:50px"><button class="fig rv" type="button" aria-label="Ampliar: Cocina integral" data-cap="Cocina integral" style="aspect-ratio:2000/1500"><img src="7ea5f44542.webp" width="2000" height="1500" alt="Casa campestre · Cocina integral" decoding="async" class=""></button><figcaption class="lab">Cocina integral</figcaption></figure></div>
+</div></section>
+<div class="band" aria-hidden="false" style="--pos:50% 55%"><img src="0a79696597.webp" width="1900" height="1425" alt="Patio colonial con arcos de ladrillo y fuente" decoding="async" class=""><span class="lab bl">Referencia visual</span></div><section class="proj" id="p03" data-n="03" data-title="Casa colonial">
+<div class="bignum" aria-hidden="true">03</div>
+<div class="wrap"><div class="phead">
+<div class="lab rv ptag"><b>03</b> Jalisco · México</div><h2 class="rv">Casa colonial</h2>
+<p class="lead rv">Casa colonial con patio central: muros de ladrillo, arcos, cubiertas de teja, garaje, cerramiento y mobiliario modelados en Revit.</p><dl class="meta"><div><dt class="lab">Software</dt><dd>Revit</dd></div><div><dt class="lab">Entrega</dt><dd>Vistas 3D</dd></div><div><dt class="lab">Incluye</dt><dd>Arquitectura e instalaciones</dd></div></dl>
+<div class="bim rv"><span class="lab"><b>—</b> Qué aporta el BIM</span><p>Documentar muros, cubiertas, carpinterías y detalles con precisión; generar plantas, cortes y fachadas desde un solo modelo; sacar cantidades para presupuestar acabados y remodelaciones; y mostrar el diseño en vistas para que el cliente decida con claridad.</p></div>
+</div>
+<div class="grid"><figure class="cell s12 inv" style="--span:12;--off:0px"><button class="fig rv" type="button" aria-label="Ampliar: Isométrico del modelo" data-cap="Isométrico del modelo" style="aspect-ratio:720/505"><img src="1448c51fae.webp" width="720" height="505" alt="Casa colonial · Isométrico del modelo" decoding="async" class=""></button><figcaption class="lab">Isométrico del modelo</figcaption></figure><figure class="cell s6 inv" style="--span:6;--off:0px"><button class="fig rv" type="button" aria-label="Ampliar: Patio central y arcos" data-cap="Patio central y arcos" style="aspect-ratio:390/297"><img src="894977e39e.webp" width="390" height="297" alt="Casa colonial · Patio central y arcos" decoding="async" class=""></button><figcaption class="lab">Patio central y arcos</figcaption></figure><figure class="cell s6" style="--span:6;--off:0px"><button class="fig rv" type="button" aria-label="Ampliar: Habitación" data-cap="Habitación" style="aspect-ratio:2000/1125"><img src="2b01ecc115.webp" width="2000" height="1125" alt="Casa colonial · Habitación" decoding="async" class=""></button><figcaption class="lab">Habitación</figcaption></figure><figure class="cell s6" style="--span:6;--off:50px"><button class="fig rv" type="button" aria-label="Ampliar: Escalera y muro de ladrillo" data-cap="Escalera y muro de ladrillo" style="aspect-ratio:1600/900"><img src="7aab2f1e24.webp" width="1600" height="900" alt="Casa colonial · Escalera y muro de ladrillo" decoding="async" class=""></button><figcaption class="lab">Escalera y muro de ladrillo</figcaption></figure></div>
+</div></section>
+<div class="band" aria-hidden="false" style="--pos:50% 40%"><img src="9835f1f33e.webp" width="1425" height="1900" alt="Cuarto técnico con ductos y tuberías de instalaciones" decoding="async" class=""><span class="lab bl">Referencia visual</span></div><section class="proj" id="p04" data-n="04" data-title="MEP · Edificios en España">
+<div class="bignum" aria-hidden="true">04</div>
+<div class="wrap"><div class="phead">
+<div class="lab rv ptag"><b>04</b> Instalaciones residenciales</div><h2 class="rv">MEP · Edificios en España</h2>
+<p class="lead rv">Instalaciones modeladas en Revit para dos edificios residenciales en España.</p><dl class="meta"><div><dt class="lab">Software</dt><dd>Revit</dd></div><div><dt class="lab">Redes</dt><dd>Climatización, agua, incendio, voz y datos</dd></div><div><dt class="lab">Extra</dt><dd>Instalaciones y paneles solares</dd></div></dl>
+<ol class="legend rv"><li><span class="lab">I</span>Aire acondicionado y extracción de cocinas y zonas húmedas.</li><li><span class="lab">II</span>Tuberías de agua fría y caliente, red contra incendios y detección.</li><li><span class="lab">III</span>Voz y datos, con longitudes y cantidades extraídas del modelo.</li></ol>
+<div class="bim rv"><span class="lab"><b>—</b> Qué aporta el BIM</span><p>Con todas las redes en un solo modelo se revisan los cruces entre ductos, tuberías y estructura antes de obra, y se obtienen cantidades para planear compras.</p></div>
+</div>
+<div class="tabs" role="tablist"><button role="tab" type="button" class="tab on" aria-selected="true" data-t="p04-0">Edificio 1</button><button role="tab" type="button" class="tab" aria-selected="false" data-t="p04-1">Edificio 2</button></div>
+<div class="tpanel on" role="tabpanel" id="p04-0"><p class="ttext">Aire acondicionado, extracciones, agua fría y caliente, incendio, voz y datos.</p><div class="grid"><figure class="cell s8 inv" style="--span:8;--off:0px"><button class="fig rv" type="button" aria-label="Ampliar: Redes del edificio · vista general" data-cap="Redes del edificio · vista general" style="aspect-ratio:800/550"><img src="f973f02e3c.webp" width="800" height="550" alt="MEP · Edificios en España · Redes del edificio · vista general" decoding="async" class=""></button><figcaption class="lab">Redes del edificio · vista general</figcaption></figure><figure class="cell s4 inv" style="--span:4;--off:60px"><button class="fig rv" type="button" aria-label="Ampliar: Redes · vista 3D" data-cap="Redes · vista 3D" style="aspect-ratio:800/396"><img src="a31a2dae22.webp" width="800" height="396" alt="MEP · Edificios en España · Redes · vista 3D" decoding="async" class=""></button><figcaption class="lab">Redes · vista 3D</figcaption></figure></div></div>
+<div class="tpanel" role="tabpanel" id="p04-1"><p class="ttext">Segundo edificio residencial: instalaciones con aire acondicionado, tuberías, equipos y paneles solares fotovoltaicos.</p><div class="grid"><figure class="cell s7 inv" style="--span:7;--off:0px"><button class="fig rv" type="button" aria-label="Ampliar: Instalaciones · vista 3D" data-cap="Instalaciones · vista 3D" style="aspect-ratio:800/551"><img src="85373da77b.webp" width="800" height="551" alt="MEP · Edificios en España · Instalaciones · vista 3D" decoding="async" class=""></button><figcaption class="lab">Instalaciones · vista 3D</figcaption></figure><figure class="cell s5 inv" style="--span:5;--off:50px"><button class="fig rv" type="button" aria-label="Ampliar: Instalaciones · vista 3D" data-cap="Instalaciones · vista 3D" style="aspect-ratio:560/425"><img src="dd7143893a.webp" width="560" height="425" alt="MEP · Edificios en España · Instalaciones · vista 3D" decoding="async" class=""></button><figcaption class="lab">Instalaciones · vista 3D</figcaption></figure></div></div>
+</div></section>
+<div class="band" aria-hidden="false" style="--pos:50% 55%"><img src="db97588a04.webp" width="1900" height="1069" alt="Vista aérea de un conjunto escolar con polideportivo de cubierta metálica" decoding="async" class=""><span class="lab bl">Referencia visual</span></div><section class="proj" id="p05" data-n="05" data-title="Colegio">
+<div class="bignum" aria-hidden="true">05</div>
+<div class="wrap"><div class="phead">
+<div class="lab rv ptag"><b>05</b> Neiva, Huila · Colombia</div><h2 class="rv">Colegio</h2>
+<p class="lead rv">Bloques de laboratorios, auditorios y polideportivo, con estructura de concreto reforzado y cubierta metálica.</p><dl class="meta"><div><dt class="lab">Software</dt><dd>Revit</dd></div><div><dt class="lab">Estructura</dt><dd>Concreto reforzado</dd></div><div><dt class="lab">Cubierta</dt><dd>Metálica</dd></div><div><dt class="lab">Entrega</dt><dd>Despiece y detalles 3D</dd></div></dl>
+</div>
+<div class="tabs" role="tablist"><button role="tab" type="button" class="tab on" aria-selected="true" data-t="p05-0">Implantación</button><button role="tab" type="button" class="tab" aria-selected="false" data-t="p05-1">Laboratorios</button><button role="tab" type="button" class="tab" aria-selected="false" data-t="p05-2">Auditorios</button></div>
+<div class="tpanel on" role="tabpanel" id="p05-0"><p class="ttext">Implantación general y vistas 3D del conjunto: bloques de laboratorios, auditorios y polideportivo.</p><div class="grid"><figure class="cell s12 inv" style="--span:12;--off:0px"><button class="fig rv" type="button" aria-label="Ampliar: Implantación general" data-cap="Implantación general" style="aspect-ratio:800/422"><img src="f9a009734f.webp" width="800" height="422" alt="Colegio · Implantación general" decoding="async" class=""></button><figcaption class="lab">Implantación general</figcaption></figure></div></div>
+<div class="tpanel" role="tabpanel" id="p05-1"><p class="ttext">Refuerzo de vigas de cimentación y columnas modelado en 3D, con cuadros de despiece extraídos del modelo.</p><div class="grid"><figure class="cell s12 inv" style="--span:12;--off:0px"><button class="fig rv" type="button" aria-label="Ampliar: Vigas de cimentación · refuerzo 3D" data-cap="Vigas de cimentación · refuerzo 3D" style="aspect-ratio:800/422"><img src="3bb3732a62.webp" width="800" height="422" alt="Colegio · Vigas de cimentación · refuerzo 3D" decoding="async" class=""></button><figcaption class="lab">Vigas de cimentación · refuerzo 3D</figcaption></figure><figure class="cell s7 inv" style="--span:7;--off:0px"><button class="fig rv" type="button" aria-label="Ampliar: Refuerzo · vista 3D" data-cap="Refuerzo · vista 3D" style="aspect-ratio:640/355"><img src="c12b06cfe1.webp" width="640" height="355" alt="Colegio · Refuerzo · vista 3D" decoding="async" class=""></button><figcaption class="lab">Refuerzo · vista 3D</figcaption></figure></div></div>
+<div class="tpanel" role="tabpanel" id="p05-2"><p class="ttext">Escaleras en concreto reforzado con su acero modelado y vigas de cimentación en 3D, con cuadros de barras del modelo.</p><div class="grid"><figure class="cell s7 inv" style="--span:7;--off:0px"><button class="fig rv" type="button" aria-label="Ampliar: Escalera con refuerzo" data-cap="Escalera con refuerzo" style="aspect-ratio:799/443"><img src="9f2705cc37.webp" width="799" height="443" alt="Colegio · Escalera con refuerzo" decoding="async" class=""></button><figcaption class="lab">Escalera con refuerzo</figcaption></figure><figure class="cell s5 inv" style="--span:5;--off:50px"><button class="fig rv" type="button" aria-label="Ampliar: Escalera · detalle 3D" data-cap="Escalera · detalle 3D" style="aspect-ratio:640/355"><img src="0180e15c7e.webp" width="640" height="355" alt="Colegio · Escalera · detalle 3D" decoding="async" class=""></button><figcaption class="lab">Escalera · detalle 3D</figcaption></figure></div></div>
+</div></section>
+
+<section class="scrub" id="cierre" aria-label="Recorrido animado por una casa, de la pérgola al interior"><div class="pin"><canvas id="vid2"></canvas><div class="sshade"></div><div class="stext"><div class="lab"><b>—</b> Antes de construir</div><h2>Cada detalle, resuelto en el modelo.</h2><p>Del exterior al interior, la información del modelo llega completa a la obra.</p></div></div></section>
+
+<section id="completo" class="light cta">
+  <div class="wrap"><div class="lab"><b style="color:var(--red);font-weight:500">—</b> Portafolio completo</div>
+  <h2 class="rv">Esto es una selección<span style="color:var(--red)">.</span></h2>
+  <p class="lead rv">El portafolio completo reúne ocho proyectos: instalaciones eléctricas y MEP, estructuras en concreto y acero, arquitectura y renders. Se envía en PDF a quien lo pida.</p>
+  <a class="btn rv" href="mailto:julian.barbosa@escala150proyectos.com?subject=Portafolio%20completo%20Escala%201%3A50">Pedir el portafolio completo <i>→</i></a></div>
+</section>
+
+<section id="sobre" class="light">
+  <div class="wrap about">
+    <div class="ph rv"><img src="3cc0776d6f.webp" width="420" height="560" alt="Julián Barbosa, arquitecto" decoding="async" class=""></div>
+    <div>
+      <div class="lab rv"><b style="color:var(--red);font-weight:500">—</b> Sobre mí</div>
+      <h2 class="rv">Julián Barbosa, arquitecto.</h2>
+      <p class="lead rv">Arquitecto de la Universidad de Ibagué (2022), con experiencia en Revit y metodología BIM desde 2018. Modelo arquitectura, estructura e instalaciones: eléctrica, hidráulica, sanitaria, HVAC, voz y datos, contra incendios, señalética y parqueaderos, además de sistemas bioclimáticos y paneles solares fotovoltaicos. Extraigo cantidades y coordino las disciplinas para detectar interferencias antes de construir.</p>
+      <p class="lead rv" style="margin-top:18px">Cofundador de Escala 1:50 junto al Arq. Leonardo Trujillo, un equipo con criterio propio que desarrolla herramientas de automatización para Revit.</p>
+      <div class="facts">
+        <section class="rv"><h3>Experiencia</h3><ul><li>Escala 1:50<small>2018 – presente · Cofundador y CEO, junto al Arq. Leonardo Trujillo</small></li><li>Consultor BIM<small>Empresas de México</small></li></ul></section>
+        <section class="rv"><h3>Especialidades</h3><ul><li>Modelado BIM en Revit</li><li>Arquitectura, estructura, MEP, voz y datos, contra incendios y bioclimática</li></ul></section>
+        <section class="rv"><h3>Cuantificación y coordinación</h3><ul><li>Cantidades, metrados y nubes de puntos</li><li>Detección de interferencias y gestión BIM</li></ul></section>
+        <section class="rv"><h3>Herramientas</h3><ul><li>Revit y BIM · ACC y Dalux</li><li>Navisworks, Forma, pyRevit, Python</li><li>Lumion, Unreal Engine, 3ds Max</li></ul></section>
+        <section class="rv"><h3>Formación</h3><ul><li>Universidad de Ibagué<small>Arquitecto, graduado en 2022</small></li><li>Sostenibilidad y arquitectura bioclimática</li><li>Drones y fotogrametría · Levantamientos</li><li>Comunicación visual y diseño (varios semestres)</li></ul></section>
+        <section class="rv"><h3>Idiomas</h3><ul><li>Español<small>Nativo</small></li><li>Francés<small>Conversacional</small></li><li>Inglés<small>Básico, en estudio</small></li></ul></section>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="dark">
+  <div class="dome" aria-hidden="true"><img src="d8f3d0f12f.webp" width="800" height="657" alt="Esquema bioclimático" decoding="async" class=""></div>
+  <div class="wrap in">
+    <div class="lab" style="color:var(--grey)"><b style="color:var(--red);font-weight:500">—</b> Contacto</div>
+    <h2 class="rv">Hablemos de tu proyecto<em>.</em></h2>
+    <p class="lead rv" style="margin-bottom:5vh">Cuéntame qué vas a construir y revisamos qué información necesitas antes de empezar.</p>
+    <p class="rv" style="margin-bottom:5vh"><a class="btn wa" href="https://wa.me/573176171476?text=Hola%20Juli%C3%A1n%2C%20vi%20la%20web%20de%20Escala%201%3A50%20y%20quiero%20hablar%20de%20un%20proyecto." target="_blank" rel="noopener">Escribir por WhatsApp <i>→</i></a></p>
+    <div class="clist rv">
+      <a href="mailto:julian.barbosa@escala150proyectos.com">julian.barbosa@escala150proyectos.com</a><br>
+      escala150proyectos.com<br>
+      <a href="https://wa.me/573176171476?text=Hola%20Juli%C3%A1n%2C%20vi%20la%20web%20de%20Escala%201%3A50%20y%20quiero%20hablar%20de%20un%20proyecto." target="_blank" rel="noopener">+57 317 617 1476 · WhatsApp</a><br>
+      Instagram @escala1.50<br>
+      Medellín, Colombia · Servicio remoto
+    </div>
+    <footer class="f lab"><span>Escala 1:50 · Estudio BIM · Arquitectura</span><span>Modelar, medir, construir.</span></footer>
+  </div>
+</section>
+</main>
+<a class="wafab" id="wafab" href="https://wa.me/573176171476?text=Hola%20Juli%C3%A1n%2C%20vi%20la%20web%20de%20Escala%201%3A50%20y%20quiero%20hablar%20de%20un%20proyecto." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><span class="dot"></span><span class="t">Hablemos por WhatsApp</span></a>
+
+<nav class="dots" id="dots" aria-label="Proyectos"><a href="#p01" data-p="p01" aria-label="Proyecto 01: Torre Sky Business"><span class="lab">01</span></a><a href="#p02" data-p="p02" aria-label="Proyecto 02: Casa campestre"><span class="lab">02</span></a><a href="#p03" data-p="p03" aria-label="Proyecto 03: Casa colonial"><span class="lab">03</span></a><a href="#p04" data-p="p04" aria-label="Proyecto 04: MEP · Edificios en España"><span class="lab">04</span></a><a href="#p05" data-p="p05" aria-label="Proyecto 05: Colegio"><span class="lab">05</span></a></nav>
+<div id="peek" aria-hidden="true"><img alt=""></div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Imagen ampliada"><div class="stage2"><img alt=""><button class="x" type="button" id="lbx">Cerrar</button></div><div class="bar"><span class="lab" id="lbcap"></span><span><button type="button" id="lbp" aria-label="Anterior">←</button> <button type="button" id="lbn" aria-label="Siguiente">→</button></span></div></div>
+
+<script>
+const FR2=["ebe6bdf1d1.webp", "5dca2c1699.webp", "74a2eb2ebc.webp", "3826da657d.webp", "75159c565b.webp", "a7eb1c86ba.webp", "77cba9db92.webp", "ba71b6a5dc.webp", "9cf33b467f.webp", "b23a96e134.webp", "bad6538afa.webp", "2903572b62.webp", "32cfc2e549.webp", "8d89600fda.webp", "11facadef3.webp", "3f8c134d54.webp", "e5fa9f7921.webp", "ed2ce4ad0b.webp", "de4383a88f.webp", "c56f06692e.webp", "7088e13ac2.webp", "50cd5e4e51.webp", "4439215745.webp", "419c4ce8c0.webp", "8b067f4739.webp", "be5111d813.webp", "b023f72771.webp", "fb5e59154e.webp", "cf9efca36c.webp", "7ae67fc68a.webp", "db9b77a562.webp", "3cad45bf0b.webp", "44e18708a8.webp", "3749f8a69f.webp", "06bb070aac.webp", "158a77634b.webp", "3fc11ae188.webp", "ae56627321.webp", "ad3592c957.webp", "c0911805b5.webp", "a18c9ceab0.webp", "aeff7393a0.webp", "fe240a5690.webp", "13f9ba3f02.webp", "7bb8fabb23.webp", "9cd30fbbca.webp", "b7601053a5.webp", "0f855b5248.webp", "06df5e57f6.webp", "ecb5e5d20b.webp", "2d84a1f3df.webp", "283d24e9d5.webp", "83c61e4180.webp", "8b2bb09211.webp", "015a9ba774.webp", "397986bc5f.webp"];
+const FR=["dde71cd45d.webp", "41c04f3982.webp", "deb46a9964.webp", "415cd2ffb6.webp", "894c352464.webp", "6010d5b17e.webp", "b8e69c2346.webp", "3e74c34838.webp", "f6e608c2e5.webp", "abd99e8db0.webp", "58cc91b46f.webp", "9c15cefe55.webp", "d56a4f6bf1.webp", "332d42d860.webp", "59f4d3aae0.webp", "81d3de095a.webp", "52480127cd.webp", "a685e23333.webp", "31f7d9280f.webp", "d10d2818e1.webp", "a94a93f620.webp", "59d615eded.webp", "38e70ef7ae.webp", "3ba249fc03.webp", "5ea4421c08.webp", "1f69aeff0b.webp", "90a21c15c7.webp", "f524812a87.webp", "256d485429.webp", "b22148850e.webp", "a73721c125.webp", "49b0c3d246.webp", "e0dbea0de8.webp", "2457924949.webp", "6e47b2fe7a.webp", "2689078ab1.webp", "0e20cd725f.webp", "b843931cda.webp", "e193fb57b6.webp", "35830d9bdf.webp", "dc5f720b3b.webp", "2597051f16.webp", "d29877ed38.webp", "69fbb8e210.webp"];
+</script>
+<script>
+(function(){
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=document.getElementById('scene'),ctx=cv.getContext('2d');
+const SC=document.getElementById('scroller'),STAGE=document.getElementById('stage');
+const imgs=FR.map(u=>{const i=new Image();i.decoding='async';i.src=u;return i;});
+let W=1,H=1,dpr=1;
+function resize(){dpr=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.width=W+'px';cv.style.height=H+'px';}
+addEventListener('resize',resize);resize();
+const sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t);};
+function drawImg(im,a){
+  if(!im.complete||!im.naturalWidth)return;
+  const cw=cv.width,ch=cv.height,s=Math.max(cw/im.naturalWidth,ch/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;
+  const fx=0.5;ctx.globalAlpha=a;ctx.drawImage(im,(cw-w)*fx,(ch-h)*0.5,w,h);
+}
+const panels=[['p0',0,0.08,0.15],['p1',0.19,0.27,0.37],['p2',0.42,0.5,0.6],['p3',0.65,0.72,0.8],['p4',0.88,0.93,1.02]];
+const els=panels.map(x=>document.getElementById(x[0]));
+const dot=document.getElementById('railDot'),hint=document.getElementById('hint');
+function panelsAt(p){
+  panels.forEach((x,i)=>{const [id,a,b,c]=x;const fi=sm(a-0.03,b,p),fo=1-sm(c-0.03,c+0.03,p);
+    const o=i===0?1-sm(0.12,0.17,p):Math.min(fi,i===4?1:fo);
+    els[i].style.opacity=o.toFixed(3);els[i].style.transform='translateY('+((1-o)*(p<b?24:-24)).toFixed(1)+'px)';els[i].style.pointerEvents=o>0.6?'auto':'none';});
+  dot.style.top=(Math.min(1,Math.max(0,(p-0.19)/(0.93-0.19)))*100)+'%';
+  hint.style.opacity=1-sm(0.01,0.05,p);
+}
+let target=0,cur=0,last=performance.now(),intro=0;
+function readScroll(){const m=SC.offsetHeight-innerHeight;target=m>0?Math.min(1,Math.max(0,scrollY/m)):0;}
+addEventListener('scroll',readScroll,{passive:true});readScroll();cur=target;
+function frame(now){
+  const dt=Math.min(0.05,(now-last)/1000);last=now;
+  cur+=(target-cur)*(reduce?1:1-Math.exp(-dt*6));
+  const p=cur,f=p*(FR.length-1),i=Math.floor(f),t=f-i;
+  const over=Math.min(1,Math.max(0,(scrollY-(SC.offsetHeight-innerHeight))/(innerHeight*0.9)));
+  const so=1-sm(0,1,over);
+  STAGE.style.opacity=so.toFixed(3);cv.style.opacity=so.toFixed(3);document.getElementById('shade').style.opacity=so.toFixed(3);
+  const vis=so<0.01?'hidden':'visible';STAGE.style.visibility=cv.style.visibility=document.getElementById('shade').style.visibility=vis;
+  if(so>=0.01){
+    ctx.globalAlpha=1;ctx.fillStyle='#1a1718';ctx.fillRect(0,0,cv.width,cv.height);
+    const zoom=1+0.02*Math.sin(now/3500);
+    drawImg(imgs[i],1);if(t>0.01&&imgs[i+1])drawImg(imgs[i+1],t);
+    ctx.globalAlpha=1;
+  }
+  panelsAt(p);requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+(function(){
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+/* aparición */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target._f)e.target._f.classList.add('in');io.unobserve(e.target);}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+$$('.rv').forEach(el=>{if(el.classList.contains('fig')){const c=el.closest('.cell');io.observe(c);c._f=el;}else io.observe(el);});
+/* parallax de figuras y números */
+const figs=$$('.fig'),nums=$$('.bignum'),bands=$$('.band');
+let tick=false;
+function par(){
+  tick=false;const vh=innerHeight;
+  if(!reduce&&innerWidth>900){
+    for(const f of figs){const r=f.getBoundingClientRect();if(r.bottom<-80||r.top>vh+80)continue;
+      const c=(r.top+r.height/2-vh/2)/vh;f.style.setProperty('--py',(c*-r.height*0.07).toFixed(1)+'px');}
+  }
+  if(!reduce)for(const bd of bands){const r=bd.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;bd.style.setProperty('--bp',(((r.top+r.height/2-vh/2)/vh)*-r.height*0.12).toFixed(1)+'px');}
+  for(const n of nums){const r=n.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;
+    n.style.transform='translate3d('+((r.top/vh)*6).toFixed(2)+'vw,'+(-r.top*0.12).toFixed(0)+'px,0)';}
+}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(par);}},{passive:true});par();
+/* cabecera clara u oscura, puntos activos */
+const hd=$('#hd'),dots=$('#dots');
+const darks=$$('.dark,.proj,#scroller,.scrub');
+const lights=$$('.light');
+function theme(){
+  const y=26;let dk=false;
+  for(const s of darks){const r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>=y){dk=true;break;}}
+  hd.classList.toggle('dk',dk);
+  const first=$('#proyectos').getBoundingClientRect().top;
+  dots.classList.toggle('on',first<innerHeight*.4&&$('#sobre').getBoundingClientRect().top>innerHeight*.5);
+  let act=null;for(const s of $$('.proj')){const r=s.getBoundingClientRect();if(r.top<innerHeight*.5&&r.bottom>innerHeight*.5)act=s.id;}
+  $$('#dots a').forEach(a=>a.classList.toggle('on',a.dataset.p===act));
+}
+addEventListener('scroll',theme,{passive:true});theme();
+/* pestañas */
+$$('.tabs').forEach(tb=>{
+  const tabs=$$('.tab',tb);const panelsOf=t=>document.getElementById(t.dataset.t);
+  tabs.forEach(t=>t.addEventListener('click',()=>{
+    tabs.forEach(x=>{x.classList.toggle('on',x===t);x.setAttribute('aria-selected',x===t);panelsOf(x).classList.toggle('on',x===t);});
+    $$('.fig.rv',panelsOf(t)).forEach(f=>{f.classList.add('in');});par();
+  }));
+  tb.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+    const i=tabs.findIndex(x=>x.classList.contains('on'));const n=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];n.focus();n.click();});
+});
+/* comparador */
+const cb=$('#cmpbox'),cr=$('#cmprange');
+if(cb&&cr){const set=()=>cb.style.setProperty('--x',cr.value+'%');cr.addEventListener('input',set);set();
+  if(!reduce){const io2=new IntersectionObserver(es=>{if(es[0].isIntersecting){io2.disconnect();let t0=null;const a=(t)=>{t0=t0||t;const k=(t-t0)/1800;if(k<1){cr.value=55+Math.sin(k*Math.PI*2)*20*(1-k);set();requestAnimationFrame(a);}else{cr.value=55;set();}};requestAnimationFrame(a);}},{threshold:.6});io2.observe(cb);}}
+/* vista previa del índice */
+const peek=$('#peek'),pimg=$('img',peek);
+if(matchMedia('(hover:hover) and (min-width:901px)').matches){
+  $$('.irow').forEach(a=>{
+    a.addEventListener('mouseenter',()=>{const im=$('#'+a.dataset.p+' .fig img');if(im){pimg.src=im.src;peek.classList.add('on');}});
+    a.addEventListener('mouseleave',()=>peek.classList.remove('on'));
+    a.addEventListener('mousemove',e=>{peek.style.left=(e.clientX+190)+'px';peek.style.top=e.clientY+'px';});
+  });
+}
+/* visor */
+const lb=$('#lb'),lbi=$('img',lb),lbc=$('#lbcap');let list=[],cur=0;
+function show(i){cur=(i+list.length)%list.length;const f=list[cur];const im=$('img',f);lbi.src=im.src;lbi.alt=im.alt;lbc.textContent=f.dataset.cap;lb.classList.toggle('inv',!!f.closest('.inv'));}
+function open(f){list=$$('.fig').filter(x=>x.offsetParent!==null&&x.closest('.proj')===f.closest('.proj'));show(list.indexOf(f));lb.classList.add('on');document.body.style.overflow='hidden';$('#lbx').focus();lb._from=f;}
+function close(){lb.classList.remove('on');document.body.style.overflow='';if(lb._from)lb._from.focus({preventScroll:true});}
+$$('.fig').forEach(f=>f.addEventListener('click',()=>open(f)));
+$('#lbx').onclick=close;$('#lbp').onclick=()=>show(cur-1);$('#lbn').onclick=()=>show(cur+1);
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('stage2'))close();});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1);});
+})();
+
+/* recorrido de la torre (fotogramas ligados al scroll) */
+(function(){
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const box=document.getElementById('cierre');if(!box||typeof FR2==='undefined')return;
+  const cv2=document.getElementById('vid2'),c2=cv2.getContext('2d'),txt=box.querySelector('.stext');
+  const ims=FR2.map(u=>{const i=new Image();i.decoding='async';i.src=u;return i;});
+  let w=1,h=1;function rs(){const d=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;cv2.width=Math.round(w*d);cv2.height=Math.round(h*d);}
+  addEventListener('resize',rs);rs();
+  const sm2=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t);};
+  function put(im,a){if(!im||!im.complete||!im.naturalWidth)return;const cw=cv2.width,ch=cv2.height,s=Math.max(cw/im.naturalWidth,ch/im.naturalHeight),iw=im.naturalWidth*s,ih=im.naturalHeight*s;c2.globalAlpha=a;c2.drawImage(im,(cw-iw)*(cw<ch?0.5:0.5),(ch-ih)*0.5,iw,ih);}
+  let cur=0,last=performance.now();
+  function loop(now){
+    const dt=Math.min(0.05,(now-last)/1000);last=now;
+    const r=box.getBoundingClientRect(),vh=innerHeight;
+    if(r.bottom>-vh&&r.top<vh*2){
+      const tgt=Math.min(1,Math.max(0,-r.top/(r.height-vh)));
+      cur+=(tgt-cur)*(reduce?1:1-Math.exp(-dt*6));
+      const f=cur*(ims.length-1),i=Math.floor(f),t=f-i;
+      c2.globalAlpha=1;c2.fillStyle='#1a1718';c2.fillRect(0,0,cv2.width,cv2.height);
+      put(ims[i],1);if(t>0.01)put(ims[i+1],t);c2.globalAlpha=1;
+      const o=sm2(0.0,0.12,cur)*(1-sm2(0.82,0.98,cur));txt.style.opacity=o.toFixed(3);txt.style.transform='translateY('+((1-o)*20).toFixed(1)+'px)';
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+
+;(function(){var f=document.getElementById('wafab');if(!f)return;function u(){f.classList.toggle('on',window.scrollY>window.innerHeight*0.8)}window.addEventListener('scroll',u,{passive:true});u()})();
+
+</script>
+</body>
+</html>
